@@ -8,7 +8,7 @@ The site is plain HTML and CSS with no build step, no dependencies, no trackers 
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Home page: short introduction, two project entries, about section. |
+| `index.html` | Home page: short introduction, a Projects section with two entries, and an about section. |
 | `lanekeeper/index.html` | Team project walkthrough for TeamWork LaneKeeper (NULL 5 / G09). |
 | `assets/site.css` | Shared styles for the home page and the case study. |
 | `assets/favicon.svg`, `favicon.ico` | Site icons. |
