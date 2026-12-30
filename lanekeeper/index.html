@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamWork LaneKeeper — team case study · Windy</title>
+  <meta name="description" content="How Team NULL 5 built TeamWork LaneKeeper, a workbench for splitting, confirming, and checking group assignments. Walkthrough, shared release, and Windy's contribution.">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Windy, home">Windy<span class="dot" aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../#about">About</a>
+        <a href="https://github.com/windymaker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="wrap">
+      <p class="breadcrumb">
+        <a href="../">Windy</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../#work">Work</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>TeamWork LaneKeeper</span>
+      </p>
+
+      <header class="case-hero">
+        <p class="kicker">Team project · NULL 5 (G09) · Fall 2026</p>
+        <h1><span class="line">TeamWork</span><span class="line">LaneKeeper</span></h1>
+        <p class="lede">A workbench that turns a group assignment into owned tasks, a confirmed plan, and checkable submissions — with a read-only assistant that answers from the real record.</p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>My role</dt>
+            <dd>Front-end workbench &amp; interaction; initial prototype</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>NULL 5 · G09</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Node.js · vanilla JS · Python / FastAPI</dd>
+          </div>
+          <div>
+            <dt>Release</dt>
+            <dd><a href="https://github.com/windymaker/TeamWork-LaneKeeper/releases/tag/v1.0" target="_blank" rel="noopener">v1.0 <span aria-hidden="true">↗</span></a></dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <a class="btn btn--ink" href="https://github.com/windymaker/TeamWork-LaneKeeper/releases/tag/v1.0" target="_blank" rel="noopener">Open the shared release <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/windymaker/TeamWork-LaneKeeper" target="_blank" rel="noopener">Browse the source <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="#run">Run it locally <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <p class="callout"><strong>No public live demo.</strong> LaneKeeper needs a Node server and stores its data as local JSON files, so it is not a static-site app. This page is the walkthrough; the shared release is the runnable source.</p>
+      </header>
+
+      <section class="case-section case-section--wide" aria-labelledby="problem-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">01 / The problem</p>
+          <h2 id="problem-title">Group work breaks in the gaps between people.</h2>
+          <p class="aside-note">LaneKeeper began with a simple observation: most student teams coordinate in chat, but the plan and the proof of work never live in the same place.</p>
+        </div>
+        <div class="case-section__body">
+          <p>A group assignment arrives as a long brief. A team splits it in a chat thread, copies the brief into separate AI chats, and tries to remember who owns which file. By the time branches are merged, the leader is checking by hand and the deadline is already close.</p>
+          <ul class="pain-list">
+            <li>
+              <span class="num" aria-hidden="true">01</span>
+              <div>
+                <h3>Vague ownership</h3>
+                <p>Tasks get claimed in chat, then overlap or go missing. Two people edit the same file; a required document is nobody's job.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">02</span>
+              <div>
+                <h3>Divergent prompts</h3>
+                <p>Each member copies the brief into their own AI tool and gets a different breakdown, scope and style.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">03</span>
+              <div>
+                <h3>Late, manual checks</h3>
+                <p>The leader opens branches and pull requests one by one to see what is missing, usually when there is no time left to fix it.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section case-section--wide" aria-labelledby="solution-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">02 / What it does</p>
+          <h2 id="solution-title">A four-step loop, from brief to checked submission.</h2>
+          <p class="aside-note">The app is deliberately small: a group workspace, a state machine, and a read-only assistant. It does not try to replace GitHub.</p>
+        </div>
+        <div class="case-section__body">
+          <div class="loop-grid">
+            <div class="loop-card">
+              <span class="num">01</span>
+              <h3>Build the group</h3>
+              <p>Paste the assignment brief, set a deadline, connect a public repository, and invite members with a code.</p>
+            </div>
+            <div class="loop-card">
+              <span class="num">02</span>
+              <h3>Split and confirm</h3>
+              <p>One task per member, with file boundaries and acceptance checks. Members claim or confirm; the leader publishes only after everyone signs off.</p>
+            </div>
+            <div class="loop-card">
+              <span class="num">03</span>
+              <h3>Publish and prompt</h3>
+              <p>Publishing locks the plan and generates a copy-ready prompt for each member, so everyone starts from the same scope.</p>
+            </div>
+            <div class="loop-card">
+              <span class="num">04</span>
+              <h3>Check and track</h3>
+              <p>Read branches and PRs, compare files and acceptance items, and surface missing files, out-of-scope edits and gaps. Rounds, reminders and the assistant keep the work moving.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:26px;">Behind the board sits a state machine: one owner per task, dependency-cycle rejection, and group-scoped data. The final build adds a Python/FastAPI <strong>Harness</strong> service for the state constraints, assistant skills, scheduled reminders, file and GitHub monitoring, WebSocket updates, and a pytest suite. The Node workbench stays dependency-free and easy to run.</p>
+        </div>
+      </section>
+
+      <section class="case-section case-section--wide" aria-labelledby="walkthrough-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">03 / Walkthrough</p>
+          <h2 id="walkthrough-title">The final build, in use.</h2>
+          <p class="aside-note">These screens are from the team's final build, run locally with a NULL 5 / G09 demo group that follows the roles in our final presentation. The shared release is the runnable source.</p>
+        </div>
+        <div class="case-section__body">
+          <div class="walk">
+            <div class="walk__copy">
+              <span class="walk__step">Step 01</span>
+              <h3>A published board with no vague ownership.</h3>
+              <p>Once all members confirm, the leader publishes the plan. Every task locks, showing its owner, file boundary, acceptance checklist, and prompt version. The top bar keeps the deadline and confirmation count visible.</p>
+              <p class="fine">The board is where the plan stops being a chat message. Each card below has a different owner and a different set of files.</p>
+            </div>
+            <figure class="walk__figure">
+              <div class="shot">
+                <img src="../assets/lanekeeper-board.png" width="1440" height="1000" alt="Published task board in TeamWork LaneKeeper for the NULL 5 / G09 demo group: five tasks, all confirmed and locked, each with an owner and a role." loading="lazy">
+              </div>
+              <figcaption>Final build — published, locked task board for the NULL 5 / G09 demo group: five owned tasks, 5/5 confirmed, and one submission gap flagged.</figcaption>
+            </figure>
+          </div>
+
+          <div class="walk">
+            <div class="walk__copy">
+              <span class="walk__step">Step 02</span>
+              <h3>A submission check that points to the gap.</h3>
+              <p>The leader enters a public repository and LaneKeeper reads the branches and PRs. Each task gets one of three states: pass, needs more, or missing files. The details name expected files, out-of-scope edits, and acceptance items that were not answered in the PR.</p>
+              <p class="fine">It is read-only by design: the checker reports gaps; it does not write to the repository.</p>
+            </div>
+            <figure class="walk__figure">
+              <div class="shot">
+                <img src="../assets/lanekeeper-check.png" width="1440" height="1000" alt="Submission check screen: one task passes, one needs more work, and one is missing files, with missing files and out-of-scope edits named." loading="lazy">
+              </div>
+              <figcaption>Final build — three submission outcomes in one view, with the specific file or acceptance gap named.</figcaption>
+            </figure>
+          </div>
+
+          <div class="walk">
+            <div class="walk__copy">
+              <span class="walk__step">Step 03</span>
+              <h3>An assistant that answers from the record.</h3>
+              <p>Members can @管家 in the group chat. The assistant reads the current plan, confirmations, submissions and deadline, then summarises progress or points to the next gap. When no model key is configured, a rule-based fallback still answers from the same data.</p>
+              <p class="fine">The final build also added rounds, 72 / 24 / 6 / 1-hour deadline reminders, and a mobile layout. The assistant does not invent progress that is not in the record.</p>
+            </div>
+            <figure class="walk__figure">
+              <div class="walk__pair">
+                <div class="shot">
+                  <img src="../assets/lanekeeper-chat.png" width="1440" height="1000" alt="Group chat in TeamWork LaneKeeper: a member asks the assistant for a progress summary, and it replies with confirmation, publication and submission status." loading="lazy">
+                </div>
+                <div class="shot shot--mobile">
+                  <img src="../assets/lanekeeper-mobile-chat.png" width="390" height="844" alt="The same TeamWork LaneKeeper conversation at a 390-pixel mobile width." loading="lazy">
+                </div>
+              </div>
+              <figcaption>Final build — the assistant summarises the real state of the group; right: the same view at 390px.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="contribution-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">04 / My contribution</p>
+          <h2 id="contribution-title">What I built, and what the team built on.</h2>
+          <p class="aside-note">The team's final presentation credits me with the front-end workbench and interaction — the board, group, submissions and chat views. The git history shows a larger first step: the initial runnable application.</p>
+        </div>
+        <div class="case-section__body">
+          <p>I started LaneKeeper as a runnable end-to-end prototype, then focused on the front-end workbench as the team grew the backend and assistant. The project is genuinely shared: the final release includes major work by teammates on the Harness service, chat reliability, assistant and auth, and end-to-end verification.</p>
+
+          <div class="stat-row">
+            <div class="stat">
+              <strong>41</strong>
+              <span>files in the initial prototype</span>
+            </div>
+            <div class="stat">
+              <strong>5,166</strong>
+              <span>lines added in commit a14964b</span>
+            </div>
+            <div class="stat">
+              <strong>2</strong>
+              <span>teammate PRs reviewed and merged</span>
+            </div>
+          </div>
+
+          <div class="contribution-item">
+            <h3>Initial runnable prototype</h3>
+            <p>In commit <strong>a14964b</strong> (13 December 2026) I created the first working version: the Node HTTP server and JSON store, auth and group flows, the four-view single-page interface, smoke tests and docs. That gave the team a concrete base to split and improve.</p>
+          </div>
+          <div class="contribution-item">
+            <h3>Front-end workbench</h3>
+            <p>I owned the board, group, submissions and chat views: task cards and confirmation state, submission checks, assistant conversation, and the responsive layout. The final presentation credits me with these four views.</p>
+          </div>
+          <div class="contribution-item">
+            <h3>Integration and review</h3>
+            <p>As repository maintainer I reviewed and merged PR #1 (chat sync, reliable sending, drafts and history pagination) and PR #2 (campus login, task claiming and leader-only edits). I checked the diffs against the shared interface and data shapes before merging.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="evidence-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">05 / How we checked</p>
+          <h2 id="evidence-title">Evidence, not just a demo.</h2>
+          <p class="aside-note">The team's final verification combined automated tests, end-to-end flows and PR-based checks. I also checked the views I owned and reviewed both merges.</p>
+        </div>
+        <div class="case-section__body">
+          <p>The release has two runnable parts: a dependency-free Node workbench and a Python/FastAPI Harness service. The checks below combine the team's final presentation with a clean local re-run of the Node and chat suites while assembling this release; the screenshots came from the final build.</p>
+
+          <div class="evidence-grid">
+            <div class="evidence-card">
+              <h3>Team verification</h3>
+              <ul>
+                <li><strong>66 / 66</strong> Node end-to-end checks passing in a clean local run for this release.</li>
+                <li><strong>95</strong> tests across <strong>8</strong> chat-sync regression suites passing.</li>
+                <li>The team's final presentation reported <strong>207</strong> Harness tests; the pytest suite is included in the release.</li>
+              </ul>
+            </div>
+            <div class="evidence-card">
+              <h3>What I checked</h3>
+              <ul>
+                <li>Reviewed PR #1 and PR #2 (23 changed files each) and merged both into <code>main</code>.</li>
+                <li>Walked the four core views: board, group, submissions and chat.</li>
+                <li>Checked the final release links, run instructions and repository structure.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="run-note" style="margin-top:16px;">The Harness count is from the team's final presentation (25 December 2026); the Node and chat suites were re-run while assembling this release, and the screenshots were captured from the final build.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="run" aria-labelledby="run-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">06 / Run it</p>
+          <h2 id="run-title">Try the release on your machine.</h2>
+          <p class="aside-note">The Node app needs Node 18.17+ and has no npm dependencies. The Harness needs Python 3.11+.</p>
+        </div>
+        <div class="case-section__body">
+          <pre class="code-block"><code><span class="comment"># 1. Clone the shared release</span>
+git clone https://github.com/windymaker/TeamWork-LaneKeeper.git
+cd TeamWork-LaneKeeper
+
+<span class="comment"># 2. Run the web workbench (Node 18.17+)</span>
+<span class="cmd">node server/index.js</span>
+<span class="comment"># open http://127.0.0.1:8787</span>
+
+<span class="comment"># 3. Optional: install and test the Python Harness</span>
+cd harness
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m pytest</code></pre>
+          <p class="run-note">The release README covers configuration, first-run flow, the Harness service and Docker. There is no live demo to link because the workbench is not a static site; the walkthrough above is the demo. Use macOS, Linux or WSL for the Node app: the local JSON store's directory fsync is POSIX-oriented, and a Windows run can fail on writes.</p>
+        </div>
+      </section>
+
+      <section class="case-section case-section--wide" aria-labelledby="next-title">
+        <div class="case-section__aside">
+          <p class="section-kicker">07 / What's next</p>
+          <h2 id="next-title">What we would improve next.</h2>
+          <p class="aside-note">The team's final presentation listed three next steps. A fourth comes from preparing this portfolio: the local store should be portable on Windows too.</p>
+        </div>
+        <div class="case-section__body">
+          <div class="next-list next-list--four">
+            <div class="next-item">
+              <span class="num">01</span>
+              <h3>Auto-fetch remote branches</h3>
+              <p>Let the checker list branches and PRs instead of requiring a typed branch name.</p>
+            </div>
+            <div class="next-item">
+              <span class="num">02</span>
+              <h3>Write results back to the PR</h3>
+              <p>Post missing files and unanswered acceptance items as a PR comment, so feedback lives where the code is.</p>
+            </div>
+            <div class="next-item">
+              <span class="num">03</span>
+              <h3>Reminders outside the site</h3>
+              <p>Send deadline and gap reminders to email or WeCom instead of only the in-app panel.</p>
+            </div>
+            <div class="next-item">
+              <span class="num">04</span>
+              <h3>A portable local store</h3>
+              <p>Make the JSON store's durability step work on Windows, so the Node app is as easy to demo as the Harness.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-end">
+        <p>TeamWork LaneKeeper · NULL 5 (G09) · Fall 2026</p>
+        <div class="actions">
+          <a class="btn" href="../">← Back to the portfolio</a>
+          <a class="btn btn--ink" href="https://github.com/windymaker/TeamWork-LaneKeeper/releases/tag/v1.0" target="_blank" rel="noopener">Shared release <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Windy · GEC019F · Fall 2026</span>
+      <span>Case study · Team NULL 5 (G09)</span>
+    </div>
+  </footer>
+</body>
+</html>

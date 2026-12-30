@@ -1,49 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Windy — personal page</title>
-<meta name="description" content="A short personal homepage.">
-<style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: linear-gradient(160deg, #f7f8fa 0%, #e8edf6 100%);
-    color: #1b1f24; padding: 24px;
-  }
-  .card {
-    max-width: 560px; width: 100%; padding: 40px 36px; border-radius: 18px;
-    background: #ffffff; border: 1px solid #e3e7ee;
-    box-shadow: 0 12px 40px rgba(17, 24, 39, .08);
-  }
-  h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: -.02em; }
-  .tag { margin: 0 0 22px; font-size: .95rem; opacity: .65; }
-  p { line-height: 1.7; margin: 0 0 14px; }
-  .links { margin-top: 26px; display: flex; gap: 18px; flex-wrap: wrap; font-size: .95rem; }
-  a { color: #2563eb; text-decoration: none; border-bottom: 1px solid transparent; }
-  a:hover, a:focus { border-bottom-color: currentColor; }
-  footer { margin-top: 28px; font-size: .8rem; opacity: .55; }
-  @media (prefers-color-scheme: dark) {
-    body { background: linear-gradient(160deg, #0f1216 0%, #161c24 100%); color: #e8ecf1; }
-    .card { background: #151a21; border-color: #232a34; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
-    a { color: #8ab4ff; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windy — small projects, finished properly</title>
+  <meta name="description" content="Portfolio of Windy, a student at Great Bay University building small, complete software projects: a six-mood pixel cat and TeamWork LaneKeeper.">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Windy</h1>
-    <p class="tag">Learning to build agentic AI products.</p>
-    <p>Hi, I am Windy. I am a student exploring how AI agents read, decide and act, and I enjoy small projects that make an idea testable.</p>
-    <p>This is my GitHub Pages homepage. It is deliberately minimal: one file, no build step, no tracking, no dependencies.</p>
-    <nav class="links">
-      <a href="https://github.com/windymaker">GitHub</a>
-      <a href="https://github.com/windymaker/week5">Practice repository</a>
-    </nav>
-    <footer>Built with plain HTML and CSS. Hosted on GitHub Pages.</footer>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Windy, home">Windy<span class="dot" aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/windymaker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Portfolio · Fall 2026</p>
+        <h1 id="hero-title">Small projects,<br><em>finished properly.</em></h1>
+        <p class="lede">I'm Windy, a student at Great Bay University learning to build agentic AI products. I like ideas small enough to finish, and real enough to test with someone else.</p>
+        <div class="actions">
+          <a class="btn btn--ink" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://github.com/windymaker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-meta">
+          <span>Great Bay University</span>
+          <span>GEC019F · Building Agentic AI Products</span>
+        </p>
+      </div>
+
+      <aside class="mood-card" aria-label="Six moods from Xiaozhuang, one of the projects below">
+        <div class="mood-card__head">
+          <span class="mood-card__name">小状</span>
+          <span class="mood-card__label">A tiny state machine</span>
+        </div>
+        <ul class="mood-grid" aria-label="Six moods">
+          <li class="mood mood--daze"><span class="mood-dot" aria-hidden="true"></span><span class="mood-cn">发呆</span><b>DAZE</b></li>
+          <li class="mood mood--happy"><span class="mood-dot" aria-hidden="true"></span><span class="mood-cn">开心</span><b>HAPPY</b></li>
+          <li class="mood mood--sleepy"><span class="mood-dot" aria-hidden="true"></span><span class="mood-cn">犯困</span><b>SLEEPY</b></li>
+          <li class="mood mood--angry"><span class="mood-dot" aria-hidden="true"></span><span class="mood-cn">生气</span><b>ANGRY</b></li>
+          <li class="mood mood--curious"><span class="mood-dot" aria-hidden="true"></span><span class="mood-cn">好奇</span><b>CURIOUS</b></li>
+          <li class="mood mood--zen" title="Hidden mood — unlock it in the demo"><span class="mood-dot" aria-hidden="true"></span><span class="mood-cn">悟了</span><b>ZEN</b></li>
+        </ul>
+        <p class="mood-card__note">Same action, different result — depending on how it feels.</p>
+        <a class="text-link" href="https://windymaker.github.io/xiaozhuang/" target="_blank" rel="noopener">Meet 小状 <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 / Selected work</p>
+            <h2 id="work-title">Two projects, two different problems.</h2>
+          </div>
+          <p class="side-note">One is a personal experiment in making a state machine feel like a character. The other is a team tool for making group work checkable. Both have source and a way to try them.</p>
+        </div>
+
+        <article class="project project--personal" aria-labelledby="project-xiaozhuang">
+          <div class="project__media">
+            <a class="project__shot" href="https://windymaker.github.io/xiaozhuang/" target="_blank" rel="noopener" aria-label="Open the Xiaozhuang live demo">
+              <img src="assets/xiaozhuang-preview.png" width="1440" height="1000" alt="Xiaozhuang, a pixel-art black cat, sitting in a purple room beside a mood panel showing six moods." loading="lazy">
+            </a>
+            <p class="project__caption"><span>Live demo · no build step</span><span>Screenshot: initial state</span></p>
+          </div>
+
+          <div class="project__body">
+            <p class="project__meta">
+              <span class="tag tag--personal">Personal project</span>
+              <span>HTML · CSS · JavaScript</span>
+              <span>Solo build</span>
+            </p>
+            <h3 id="project-xiaozhuang">小状 · Six Moods</h3>
+            <p class="project__sub">A pixel cat with six moods, no memory, and a very small brain.</p>
+            <p class="project__desc">A one-page toy that turns a finite-state machine into a character. Xiaozhuang's next mood depends only on how it feels now and what you do: pet, feed, poke, wait — or turn off the light.</p>
+            <dl class="project__notes">
+              <div>
+                <dt>Problem</dt>
+                <dd>State machines are usually taught as diagrams. I wanted to make one that feels like a cat with a personality, not a lecture.</dd>
+              </div>
+              <div>
+                <dt>My part</dt>
+                <dd>Designed and built the whole page: the six-state table, pixel-art sprites, mood collection, hidden state, and responsive layout.</dd>
+              </div>
+              <div>
+                <dt>How I checked</dt>
+                <dd>Walked all six moods and every action transition, including both routes to the hidden mood; checked reset, lamp, idle timing, and layouts from 360px to 1440px.</dd>
+              </div>
+              <div>
+                <dt>Next</dt>
+                <dd>Add saving between visits and small sound cues, then let visitors edit the transition table themselves.</dd>
+              </div>
+            </dl>
+            <div class="project__links">
+              <a class="btn btn--ink" href="https://windymaker.github.io/xiaozhuang/" target="_blank" rel="noopener">Play the demo <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/windymaker/xiaozhuang" target="_blank" rel="noopener">Read the source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project--team" aria-labelledby="project-lanekeeper">
+          <div class="project__media">
+            <a class="project__shot" href="lanekeeper/" aria-label="Read the TeamWork LaneKeeper walkthrough">
+              <img src="assets/lanekeeper-board.png" width="1440" height="1000" alt="TeamWork LaneKeeper task board for the NULL 5 / G09 demo group, showing a published plan with five owned tasks and a deadline." loading="lazy">
+            </a>
+            <p class="project__caption"><span>Walkthrough · backend app</span><span>Screenshot: final build</span></p>
+          </div>
+
+          <div class="project__body">
+            <p class="project__meta">
+              <span class="tag tag--team">Team project</span>
+              <span>NULL 5 · G09</span>
+              <span>Node.js · FastAPI</span>
+            </p>
+            <h3 id="project-lanekeeper">TeamWork LaneKeeper</h3>
+            <p class="project__sub">A workbench for splitting, confirming, and checking group assignments.</p>
+            <p class="project__desc">Group projects often start in a chat thread and end in a scramble. LaneKeeper turns a brief into owned tasks with file boundaries, gets everyone to confirm, and checks public-repo submissions for gaps.</p>
+            <dl class="project__notes">
+              <div>
+                <dt>Problem</dt>
+                <dd>Ownership was vague, prompts diverged, and the leader checked branches by hand. We wanted the plan and the check to live in one place.</dd>
+              </div>
+              <div>
+                <dt>My part</dt>
+                <dd>Built the first runnable prototype and owned the front-end workbench: the board, group, submissions, and chat views. Integrated teammates' PRs as maintainer.</dd>
+              </div>
+              <div>
+                <dt>How we checked</dt>
+                <dd>On the release, the Node smoke suite passed 66/66 and all 8 chat-sync regression suites passed (95 tests); the team's final presentation reported 207 Harness tests. I reviewed and merged both PRs.</dd>
+              </div>
+              <div>
+                <dt>Next</dt>
+                <dd>Fetch remote branches automatically, write check results back to the PR, and send reminders beyond the site.</dd>
+              </div>
+            </dl>
+            <div class="project__links">
+              <a class="btn btn--ink" href="lanekeeper/">Read the walkthrough <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/windymaker/TeamWork-LaneKeeper/releases/tag/v1.0" target="_blank" rel="noopener">Shared release <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/windymaker/TeamWork-LaneKeeper" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-intro">
+          <p class="section-kicker">02 / About</p>
+          <h2 id="about-title">Make the rules visible. Test the edge states.</h2>
+          <p class="lede">That is most of what I am trying to learn: build the small thing, show the rule behind it, and be honest about what still breaks.</p>
+        </div>
+
+        <div class="about-copy">
+          <p>I'm Windy, a student at Great Bay University. I'm taking GEC019F, Building Agentic AI Products with Vibe Coding, and I'm interested in the unglamorous parts of AI products: clear rules, honest checks, and interfaces that help people decide.</p>
+          <p>I use AI as a build partner and try to be explicit about what it did and what I verified myself. This page is plain HTML and CSS — no build step, no trackers, no dependencies. The screenshots are from my own projects.</p>
+
+          <ul class="principles" aria-label="How I like to work">
+            <li>
+              <span class="num" aria-hidden="true">01</span>
+              <span><strong>Make the rules visible.</strong> A state table or a file boundary should be readable, not implied.</span>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">02</span>
+              <span><strong>Test the edge state.</strong> The hidden mood, the missing file, and the 360px screen are where the real work shows.</span>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">03</span>
+              <span><strong>Say what still doesn't work.</strong> A known limitation is more useful than a polished claim.</span>
+            </li>
+          </ul>
+
+          <div class="about-links">
+            <a class="btn btn--ink" href="https://github.com/windymaker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="lanekeeper/">Read the team case study</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Windy · GEC019F · Fall 2026</span>
+      <span>Plays 小状? <a href="https://windymaker.github.io/xiaozhuang/" target="_blank" rel="noopener">Open the demo <span aria-hidden="true">↗</span></a></span>
+    </div>
+  </footer>
 </body>
 </html>
