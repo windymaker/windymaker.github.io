@@ -130,7 +130,7 @@
             </div>
           </div>
 
-          <p style="margin-top:26px;">Behind the board sits a state machine: one owner per task, dependency-cycle rejection, and group-scoped data. The final build adds a Python/FastAPI <strong>Harness</strong> service for the state constraints, assistant skills, scheduled reminders, file and GitHub monitoring, WebSocket updates, and a pytest suite. The Node workbench stays dependency-free and easy to run.</p>
+          <p style="margin-top:26px;">The Node workbench is a small state machine for groups, task ownership, confirmations and publication. The final build also adds a Python/FastAPI <strong>Harness</strong> service with group-scoped data, assistant skills, scheduled reminders, file and GitHub monitoring, WebSocket updates and a pytest suite. The Node workbench stays dependency-free and easy to run.</p>
         </div>
       </section>
 
@@ -176,7 +176,7 @@
               <span class="walk__step">Step 03</span>
               <h3>An assistant that answers from the record.</h3>
               <p>Members can @管家 in the group chat. The assistant reads the current plan, confirmations, submissions and deadline, then summarises progress or points to the next gap. When no model key is configured, a rule-based fallback still answers from the same data.</p>
-              <p class="fine">The final build also added rounds, 72 / 24 / 6 / 1-hour deadline reminders, and a mobile layout. The assistant does not invent progress that is not in the record.</p>
+              <p class="fine">The final build also added rounds, 72 / 24 / 6 / 1-hour deadline reminders and a mobile layout. In this demo no model key was configured, so the rule-based fallback answered from the recorded data.</p>
             </div>
             <figure class="walk__figure">
               <div class="walk__pair">
@@ -200,7 +200,7 @@
           <p class="aside-note">The team's final presentation credits me with the front-end workbench and interaction — the board, group, submissions and chat views. The git history shows a larger first step: the initial runnable application.</p>
         </div>
         <div class="case-section__body">
-          <p>I started LaneKeeper as a runnable end-to-end prototype, then focused on the front-end workbench as the team grew the backend and assistant. The project is genuinely shared: the final release includes major work by teammates on the Harness service, chat reliability, assistant and auth, and end-to-end verification.</p>
+          <p>I started LaneKeeper as a runnable end-to-end prototype, then focused on the front-end views as the team grew the backend and assistant. The project is genuinely shared: the final release includes major work by teammates on the Harness service, chat reliability, assistant and auth, and end-to-end verification.</p>
 
           <div class="stat-row">
             <div class="stat">
@@ -223,11 +223,11 @@
           </div>
           <div class="contribution-item">
             <h3>Front-end workbench</h3>
-            <p>I owned the board, group, submissions and chat views: task cards and confirmation state, submission checks, assistant conversation, and the responsive layout. The final presentation credits me with these four views.</p>
+            <p>I built the first version of the four views — board, group, submissions and chat — including task cards, confirmation state, submission checks and the conversation layout. The final presentation credits me with the front-end workbench and these four views. Teammates iterated the chat view, desktop layout and auth page in the final build.</p>
           </div>
           <div class="contribution-item">
             <h3>Integration and review</h3>
-            <p>As repository maintainer I reviewed and merged PR #1 (chat sync, reliable sending, drafts and history pagination) and PR #2 (campus login, task claiming and leader-only edits). I checked the diffs against the shared interface and data shapes before merging.</p>
+            <p>As repository maintainer I reviewed and merged PR #1 (chat sync, reliable sending, drafts and history pagination) and PR #2 (campus login, task claiming and leader-only edits). I reviewed both diffs before merging them into <code>main</code>.</p>
           </div>
         </div>
       </section>
@@ -254,8 +254,8 @@
               <h3>What I checked</h3>
               <ul>
                 <li>Reviewed PR #1 and PR #2 (23 changed files each) and merged both into <code>main</code>.</li>
-                <li>Walked the four core views: board, group, submissions and chat.</li>
-                <li>Checked the final release links, run instructions and repository structure.</li>
+                <li>Captured and reviewed the four core views from the final build: board, group, submissions and chat.</li>
+                <li>Checked the release links and repository structure; documented the local sign-up and Windows caveats.</li>
               </ul>
             </div>
           </div>
@@ -275,7 +275,9 @@ git clone https://github.com/windymaker/TeamWork-LaneKeeper.git
 cd TeamWork-LaneKeeper
 
 <span class="comment"># 2. Run the web workbench (Node 18.17+)</span>
-<span class="cmd">node server/index.js</span>
+<span class="comment"># Final build signs in with an account name; public sign-up is off by default.</span>
+<span class="comment"># For a local demo, allow sign-up with ALLOW_PUBLIC_REGISTER=true:</span>
+<span class="cmd">ALLOW_PUBLIC_REGISTER=true node server/index.js</span>
 <span class="comment"># open http://127.0.0.1:8787</span>
 
 <span class="comment"># 3. Optional: install and test the Python Harness</span>
@@ -283,7 +285,7 @@ cd harness
 python -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/python -m pytest</code></pre>
-          <p class="run-note">The release README covers configuration, first-run flow, the Harness service and Docker. There is no live demo to link because the workbench is not a static site; the walkthrough above is the demo. Use macOS, Linux or WSL for the Node app: the local JSON store's directory fsync is POSIX-oriented, and a Windows run can fail on writes.</p>
+          <p class="run-note">The release README covers configuration, the Harness service and Docker. The final build switched to account-name sign-in and disabled public registration by default, so the env flag above (or an account created through the API/seed) is needed for a fresh local demo. There is no live demo to link because the workbench is not a static site; the walkthrough above is the demo. Use macOS, Linux or WSL for the Node app: the local JSON store's directory fsync is POSIX-oriented, and a Windows run can fail on writes.</p>
         </div>
       </section>
 
